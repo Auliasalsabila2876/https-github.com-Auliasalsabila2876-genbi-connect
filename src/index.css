@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background-color: #f1f5f9;
+  color: #1e293b;
+  font-family: var(--font-sans);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* ==========================================================================
+   BENTO GRID AND LIGHT THEME COHESIVE OVERRIDES
+   ========================================================================== */
+
+/* Inner containers to clean, elevated White cards */
+.bg-slate-900, 
+div[id^="form-"], 
+#form-event-card, 
+#form-program-card, 
+#form-material-card, 
+#form-gallery-card {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border-color: #e2e8f0 !important;
+  border-width: 1px !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Sub-panels and details to soft slate/sand */
+.bg-slate-950, 
+.bg-slate-950\/40, 
+.bg-slate-1000 {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Borders adjustment to light crisp lines */
+.border-slate-800, 
+.border-slate-850, 
+.border-slate-800\/80, 
+.border-slate-700 {
+  border-color: #e2e8f0 !important;
+}
+
+/* Force dark text inside light cards */
+.text-slate-100, 
+.text-slate-200, 
+.text-slate-300, 
+.text-slate-350,
+.bg-slate-900 h2, 
+.bg-slate-900 h3, 
+.bg-slate-900 h4,
+.bg-white h2, 
+.bg-white h3, 
+.bg-white h4 {
+  color: #1e293b !important;
+}
+
+/* Secondary text */
+.text-slate-400, 
+.text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Forms controls: inputs, selects, textareas to elegant light-contrast fields */
+main input, 
+main select, 
+main textarea,
+div[id^="form-"] input, 
+div[id^="form-"] select, 
+div[id^="form-"] textarea {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+  border-width: 1px !important;
+}
+
+main input::placeholder,
+main textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+main input:focus, 
+main select:focus, 
+main textarea:focus {
+  border-color: #0047AB !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(0, 71, 171, 0.1) !important;
+}
+
+/* Quick utility and badges corrections */
+span.bg-slate-900, 
+span.text-slate-350.bg-slate-970 {
+  background-color: #e2e8f0 !important;
+  color: #334155 !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+
+/* Discussion Replies */
+div.bg-slate-950\/40 {
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Card hover transitions */
+.hover\:border-slate-700\/60:hover, 
+.hover\:border-slate-750:hover, 
+.hover\:border-slate-700:hover {
+  border-color: #0047AB !important;
+}
+
+.hover\:bg-slate-950:hover {
+  background-color: #f1f5f9 !important;
+}
+
+/* Buttons defaults styling */
+button.bg-amber-500, 
+button[type="submit"] {
+  cursor: pointer;
+}
+
+/* Tab filter button status mappings */
+.bg-slate-900.text-slate-400.border-slate-800 {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #64748b !important;
+}

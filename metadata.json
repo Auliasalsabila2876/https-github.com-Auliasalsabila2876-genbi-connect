@@ -1,0 +1,8 @@
+{
+  "name": "GenBI Connect",
+  "description": "Platform manajemen organisasi Generasi Baru Indonesia (GenBI) penerima Beasiswa Bank Indonesia.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

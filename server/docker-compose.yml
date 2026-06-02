@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # Backend + Frontend Server Container
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - JWT_SECRET=VerySecretCustomGenBiJWTTokenKeyword2026!
+      - GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+    depends_on:
+      - db
+    restart: always
+
+  # PostgreSQL Relational Datastore Contaienr
+  db:
+    image: postgres:15-alpine
+    container_name: postgres_genbi
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: genbi_user
+      POSTGRES_PASSWORD: genbi_secure_password
+      POSTGRES_DB: genbi_connect
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Instantly trigger schema migrations automatically on database startup
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    restart: always
+
+volumes:
+  pgdata:
